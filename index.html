@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Для тебя ❤️</title>
+  <script src="https://telegram.org"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(180deg, #ffdee9 0%, #b5fffc 100%);
+      height: 100vh;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .scene-wrapper {
+      width: 100%;
+      max-width: 480px;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 16px 6px;
+    }
+
+    svg#scene {
+      width: 100%;
+      height: 100%;
+      max-height: 100%;
+      border-radius: 26px;
+      box-shadow: 0 16px 36px rgba(86, 61, 102, 0.18);
+      background: #fff9fb;
+    }
+
+    .controls {
+      width: 100%;
+      max-width: 480px;
+      padding: 8px 20px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.7);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ff758c 0%, #ff7eb3 100%);
+      border-radius: 99px;
+      transition: width 0.22s ease;
+    }
+
+    button#action-btn {
+      width: 100%;
+      padding: 16px 24px;
+      font-size: 18px;
+      font-weight: 700;
+      color: #ffffff;
+      background: linear-gradient(135deg, #ff6b8b 0%, #ff8e53 100%);
+      border: none;
+      border-radius: 18px;
+      box-shadow: 0 8px 20px rgba(255, 107, 139, 0.4);
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    button#action-btn:active {
+      transform: scale(0.96);
+    }
+
+    button#action-btn.hugged {
+      background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);
+      box-shadow: 0 8px 20px rgba(161, 140, 209, 0.4);
+    }
+
+    @keyframes floatCloud {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(16px); }
+    }
+
+    .cloud-slow { animation: floatCloud 9s ease-in-out infinite; }
+    .cloud-fast { animation: floatCloud 6.5s ease-in-out infinite reverse; }
+
+    @keyframes heartFloat {
+      0% { opacity: 0; transform: translateY(0) scale(0.4); }
+      20% { opacity: 1; }
+      100% { opacity: 0; transform: translateY(-180px) scale(1.2); }
+    }
+
+    .floating-heart {
+      animation: heartFloat 2.3s ease-out forwards;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="scene-wrapper">
+    <svg id="scene" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" xmlns="http://w3.org">
+      <defs>
+        <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ffe5ec" />
+          <stop offset="60%" stop-color="#fff0f3" />
+          <stop offset="100%" stop-color="#e0f7fa" />
+        </linearGradient>
+        <linearGradient id="hillBack" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#b7e4c7" />
+          <stop offset="100%" stop-color="#95d5b2" />
+        </linearGradient>
+        <linearGradient id="hillFront" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#95d5b2" />
+          <stop offset="100%" stop-color="#74c69d" />
+        </linearGradient>
+        <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fff3b0" stop-opacity="0.95" />
+<stop offset="60%" stop-color="#ffd166" stop-opacity="0.4" />
+          <stop offset="100%" stop-color="#ffd166" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+
+      <!-- Небо и солнце -->
+      <rect width="400" height="500" fill="url(#skyGrad)" />
+      <circle cx="315" cy="90" r="70" fill="url(#sunGlow)" />
+      <circle cx="315" cy="90" r="28" fill="#ffe66d" />
+
+      <!-- Облака -->
+      <g class="cloud-slow" opacity="0.9">
+        <path d="M55 90 Q65 70 88 75 Q105 60 125 77 Q145 77 145 93 Q145 107 125 107 L62 107 Q45 107 45 93 Q45 85 55 90 Z" fill="#ffffff" />
+      </g>
+      <g class="cloud-fast" opacity="0.82">
+        <path d="M210 135 Q218 120 235 124 Q248 113 263 125 Q278 125 278 137 Q278 148 263 148 L215 148 Q202 148 202 137 Q202 131 210 135 Z" fill="#ffffff" />
+      </g>
+
+      <!-- Холмы -->
+      <path d="M-20 335 Q100 265 230 325 Q330 370 420 305 L420 500 L-20 500 Z" fill="url(#hillBack)" />
+
+      <!-- Деревья -->
+      <g transform="translate(52, 310)">
+        <rect x="-4" y="0" width="8" height="30" rx="3" fill="#a98467" />
+        <circle cx="0" cy="-12" r="21" fill="#74c69d" />
+        <circle cx="-11" cy="-4" r="14" fill="#52b788" />
+        <circle cx="11" cy="-4" r="14" fill="#95d5b2" />
+      </g>
+      <g transform="translate(348, 312)">
+        <rect x="-4" y="0" width="8" height="28" rx="3" fill="#a98467" />
+        <circle cx="0" cy="-10" r="19" fill="#74c69d" />
+        <circle cx="-10" cy="-2" r="13" fill="#95d5b2" />
+        <circle cx="10" cy="-3" r="13" fill="#52b788" />
+      </g>
+
+      <!-- Луг и тропинка -->
+      <path d="M-20 360 Q190 325 420 365 L420 500 L-20 500 Z" fill="url(#hillFront)" />
+      <path d="M-20 420 Q200 400 420 420 L420 472 Q200 452 -20 472 Z" fill="#fff3b0" opacity="0.85" />
+
+      <!-- Цветочки -->
+      <g fill="#ffffff">
+        <circle cx="48" cy="390" r="3.5" /><circle cx="48" cy="390" r="1.5" fill="#ffd166" />
+        <circle cx="135" cy="482" r="4" /><circle cx="135" cy="482" r="1.6" fill="#ff758c" />
+        <circle cx="285" cy="388" r="3.5" /><circle cx="285" cy="388" r="1.5" fill="#ffd166" />
+        <circle cx="355" cy="480" r="4" /><circle cx="355" cy="480" r="1.6" fill="#ff758c" />
+      </g>
+
+      <!-- Тени -->
+      <ellipse id="shadow-girl" cx="75" cy="442" rx="30" ry="7" fill="rgba(45, 90, 68, 0.22)" />
+      <ellipse id="shadow-boy" cx="325" cy="442" rx="30" ry="7" fill="rgba(45, 90, 68, 0.22)" />
+
+      <!-- Сердечки сзади -->
+      <g id="hearts-back"></g>
+
+      <!-- ДЕВУШКА (слева, светлые волосы, серое худи, тёмно-зелёные глаза) -->
+      <g id="girl" transform="translate(75, 440)">
+        <g id="girl-bounce">
+          <!-- Длинные светлые волосы сзади -->
+          <path d="M-26 -115 C-34 -85, -36 -45, -28 -25 C-18 -18, 18 -18, 28 -25 C36 -45, 34 -85, 26 -115 Z" fill="#e6ccb2" />
+          <!-- Ноги -->
+          <g id="girl-leg-l">
+            <rect x="-14" y="-34" width="10" height="26" rx="5" fill="#4a5568" />
+            <rect x="-15" y="-11" width="14" height="11" rx="5.5" fill="#ffffff" />
+          </g>
+          <g id="girl-leg-r">
+            <rect x="4" y="-34" width="10" height="26" rx="5" fill="#2d3748" />
+            <rect x="3" y="-11" width="14" height="11" rx="5.5" fill="#f7fafc" />
+          </g>
+          <!-- Серое худи -->
+          <path d="M-22 -84 C-25 -62, -26 -42, -23 -30 L23 -30 C26 -42, 25 -62, 22 -84 Z" fill="#8d99ae" />
+          <path d="M-13 -48 L13 -48 L16 -32 L-16 -32 Z" fill="#7b879c" />
+          <line x1="-6" y1="-80" x2="-6" y2="-63" stroke="#edf2f4" stroke-width="2.2" stroke-linecap="round" />
+          <line x1="6" y1="-80" x2="6" y2="-63" stroke="#edf2f4" stroke-width="2.2" stroke-linecap="round" />
+          <ellipse cx="0" cy="-84" rx="22" ry="7" fill="#6c757d" />
+          <!-- Голова -->
+          <circle cx="0" cy="-112" r="24" fill="#ffe5d9" />
+          <!-- Румянец -->
+          <ellipse cx="-11" cy="-106" rx="4.5" ry="2.8" fill="#ff8fa3" opacity="0.55" />
+<ellipse cx="13" cy="-106" rx="4.5" ry="2.8" fill="#ff8fa3" opacity="0.55" />
+          <!-- Тёмно-зелёные глаза -->
+          <g id="girl-eyes-open">
+            <circle cx="-7" cy="-112" r="4" fill="#1b4332" />
+            <circle cx="-5.8" cy="-113.2" r="1.3" fill="#ffffff" />
+            <circle cx="10" cy="-112" r="4" fill="#1b4332" />
+            <circle cx="11.2" cy="-113.2" r="1.3" fill="#ffffff" />
+          </g>
+          <g id="girl-eyes-happy" display="none">
+            <path d="M-11 -111 Q-7 -116 -3 -111" fill="none" stroke="#1b4332" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M6 -111 Q10 -116 14 -111" fill="none" stroke="#1b4332" stroke-width="2.5" stroke-linecap="round" />
+          </g>
+          <!-- Улыбка -->
+          <path d="M-2 -102 Q2 -97 6 -102" fill="none" stroke="#b56576" stroke-width="2.2" stroke-linecap="round" />
+          <!-- Передние пряди светлых волос -->
+          <path d="M-24 -114 C-24 -134, -8 -140, 2 -138 C-8 -128, -16 -116, -18 -92 C-23 -96, -25 -105, -24 -114 Z" fill="#eddcd2" />
+          <path d="M24 -114 C24 -134, 8 -140, -2 -138 C8 -128, 16 -116, 18 -92 C23 -96, 25 -105, 24 -114 Z" fill="#e6ccb2" />
+          <!-- Рука -->
+          <g id="girl-arm">
+            <path d="M-4 -78 Q6 -60 16 -52" fill="none" stroke="#8d99ae" stroke-width="11" stroke-linecap="round" />
+            <circle cx="17" cy="-51" r="4.5" fill="#ffe5d9" />
+          </g>
+        </g>
+      </g>
+
+      <!-- ПАРЕНЬ (справа, тёмные волосы, светло-серое худи, тёмно-зелёные глаза) -->
+      <g id="boy" transform="translate(325, 440)">
+        <g id="boy-bounce">
+          <!-- Ноги -->
+          <g id="boy-leg-l">
+            <rect x="-14" y="-36" width="11" height="28" rx="5.5" fill="#2b2d42" />
+            <rect x="-17" y="-11" width="15" height="11" rx="5.5" fill="#ffffff" />
+          </g>
+          <g id="boy-leg-r">
+window.Telegram.WebApp.HapticFeedback) {
+window.Telegram.WebApp.HapticFeedback.notificationOccurred("success");
+}
+playHugMelody();
+for (let i = 0; i < 18; i++) {
+setTimeout(() => spawnHeart(200, 320, i % 2 === 0), i * 90);
+}
+heartInterval = setInterval(() => {
+spawnHeart(200, 325, Math.random() > 0.4);
+}, 320);
+actionBtn.classList.add("hugged");
+actionBtn.innerHTML = <span>Ещё раз?</span> <span>💕</span>;
+}
+function resetAnimation() {
+isHugged = false;
+currentStep = 0;
+clearInterval(heartInterval);
+girlBounce.setAttribute("transform", "translate(0, 0)");
+boyBounce.setAttribute("transform", "translate(0, 0)");
+girlArm.innerHTML = <path d="M-4 -78 Q6 -60 16 -52" fill="none" stroke="#8d99ae" stroke-width="11" stroke-linecap="round" /><circle cx="17" cy="-51" r="4.5" fill="#ffe5d9" />;
+boyArm.innerHTML = <path d="M4 -84 Q-6 -64 -17 -56" fill="none" stroke="#d8e2dc" stroke-width="12" stroke-linecap="round" /><circle cx="-18" cy="-55" r="4.8" fill="#ffddd2" />;
+document.getElementById("girl-eyes-open").setAttribute("display", "inline");
+document.getElementById("girl-eyes-happy").setAttribute("display", "none");
+document.getElementById("boy-eyes-open").setAttribute("display", "inline");
+document.getElementById("boy-eyes-happy").setAttribute("display", "none");
+actionBtn.classList.remove("hugged");
+actionBtn.innerHTML = <span>Бежать навстречу</span> <span>❤️</span>;
+updatePositions(0);
+}
+actionBtn.addEventListener("click", () => {
+if (isHugged) {
+resetAnimation();
+return;
+}
+currentStep++;
+const ratio = currentStep / TOTAL_STEPS;
+if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.HapticFeedback) {
+window.Telegram.WebApp.HapticFeedback.impactOccurred("light");
+}
+playStepSound(ratio);
+updatePositions(currentStep);
+if (currentStep % 2 === 0) {
+spawnHeart(200, 350, true);
+}
+if (currentStep >= TOTAL_STEPS) {
+triggerHug();
+}
+});
